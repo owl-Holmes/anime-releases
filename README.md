@@ -33,7 +33,8 @@ A second workflow, `refresh.yml`, starts this one every two hours. To stop it, d
 | `site/js/components.js` | Builds the page elements |
 | `site/js/main.js` | Loads the data and handles clicks and searches |
 | `site/js/theme.js` | Switches between the light and dark themes |
-| `site/css/` | Styles: theme, base layout, header, cards and other content |
+| `site/fonts/` | Fonts, so that visitors never contact a font provider |
+| `site/css/` | Styles: fonts, theme, base layout, header, cards and other content |
 | `site/genres.json` | Allowed genres and their French labels |
 | `tests/` | Offline tests, including hostile pages |
 

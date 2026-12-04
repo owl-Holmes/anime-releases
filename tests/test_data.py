@@ -77,6 +77,8 @@ class CommandTest(unittest.TestCase):
 class WebsiteTest(unittest.TestCase):
     def test_never_links_to_the_source_or_builds_html_from_text(self):
         for path in SITE.rglob("*.*"):
+            if path.suffix == ".woff2":
+                continue
             content = path.read_text(encoding="utf-8").lower()
-            for forbidden in ("anime-sama", "innerhtml", "insertadjacenthtml", "eval("):
+            for forbidden in ("anime-sama", "googleapis", "gstatic", "innerhtml", "insertadjacenthtml", "eval("):
                 self.assertNotIn(forbidden, content, path.name)

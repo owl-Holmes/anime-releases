@@ -20,8 +20,11 @@ def update():
     """Add the latest releases to the published data."""
     now = datetime.now(timezone.utc).strftime(DATE_FORMAT)
     animes = store.load(DATA)
-    changed = store.add_releases(animes, source.latest_releases(animes), now)
-    myanimelist.enrich(animes, changed)
+    releases = source.latest_releases(animes)
+    changed = store.add_releases(animes, releases, now)
+    store.add_previous_episodes(animes)
+    pages = {release["title"]: release["page"] for release in releases}
+    myanimelist.enrich(animes, changed, pages)
     store.save(DATA, animes)
     print(f"{len(changed)} anime(s) updated")
 

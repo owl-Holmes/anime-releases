@@ -29,7 +29,7 @@ function cover(anime) {
 
 /** The title, followed by the season from the second one on. */
 function heading(anime) {
-  const isFirstSeason = /^(saison 1)?$/i.test(anime.season);
+  const isFirstSeason = /^(s(aison )?1)?$/i.test(anime.season);
   const text = isFirstSeason ? anime.title : `${anime.title} - ${anime.season}`;
   const node = element("h2", "", text);
   node.title = text; // Long titles are cut, so the full one shows on hover.
@@ -45,10 +45,10 @@ function rating(anime) {
   return element("div", "rating", stars, anime.rating ? anime.rating.toFixed(1) : "-");
 }
 
-/** One episode number and its release date. */
-function episode({ number, date }) {
+/** One episode number and its release date. Estimated dates start with "~". */
+function episode({ number, date, estimated }) {
   const day = new Date(date).toLocaleDateString("en-US", DATE_FORMAT);
-  return element("div", "episode", element("b", "", number.padStart(2, "0")), day);
+  return element("div", "episode", element("b", "", number.padStart(2, "0")), estimated ? `~${day}` : day);
 }
 
 /** An anime with its cover, rating and latest episodes. */

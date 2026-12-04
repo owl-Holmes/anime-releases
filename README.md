@@ -8,7 +8,9 @@ It hosts no video and links to no streaming site. GitHub Actions updates it ever
 ## How it works
 
 1. `fetch` runs the tests, checks the source page and reads the new releases.
-   Covers, ratings and genres come from MyAnimeList, through the public [Jikan](https://jikan.moe) API.
+   Covers, ratings and genres come from MyAnimeList, through the public [Tenrai](https://tenrai.org) API.
+   The previous episode of an anime found mid-season is dated from there too. Without a known date,
+   it is estimated one week earlier and shown with a `~`.
 2. `save` validates the data again and commits it to `site/data.json`.
 3. `deploy` publishes the `site` folder to GitHub Pages.
 
@@ -20,7 +22,8 @@ If any step fails, the next ones do not run and the previous version stays onlin
 | --- | --- |
 | `tracker/web.py` | Downloads text. The only module that uses the network |
 | `tracker/source.py` | Checks and reads the source page |
-| `tracker/myanimelist.py` | Finds the cover, rating and genres of each season |
+| `tracker/myanimelist.py` | Adds the cover, rating, genres and missing dates |
+| `tracker/matching.py` | Finds the right season among the search results |
 | `tracker/schema.py` | Rules that published data must follow |
 | `tracker/store.py` | Reads, updates and writes the data file |
 | `site/js/library.js` | Chooses which animes to show |
@@ -50,7 +53,7 @@ python -m http.server --directory site  # Preview at http://localhost:8000
 
 ## Security
 
-- Web content is only read as text, over HTTPS, from two fixed addresses. Redirects are refused.
+- Web content is only read as text, over HTTPS, from two fixed sites. Redirects are refused.
 - The build stops if the source's name, page format or known animes disappear.
 - Data must match a strict allowlist, checked once after fetching and again before publishing.
 - The job that reads external sites cannot write to the repository or the live site.

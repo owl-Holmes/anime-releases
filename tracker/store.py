@@ -1,9 +1,10 @@
 """Reads, updates and writes the published data file."""
 
 import json
+from datetime import datetime, timedelta
 
 from . import Blocked
-from .schema import validate
+from .schema import DATE_FORMAT, validate
 from .web import MAX_BYTES
 
 
@@ -24,6 +25,23 @@ def save(path, animes):
     """Write the data file, only if its content is valid."""
     validate(animes)
     path.write_text(json.dumps(animes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def days_before(date, days):
+    """Return the date that comes some days before another one."""
+    return (datetime.strptime(date, DATE_FORMAT) - timedelta(days)).strftime(DATE_FORMAT)
+
+
+def add_previous_episodes(animes):
+    """Give the animes found mid-season a previous episode, estimated one week earlier."""
+    for anime in animes:
+        latest = anime["episodes"][0]
+        if len(anime["episodes"]) == 1 and latest["number"].isdigit() and int(latest["number"]) > 1:
+            anime["episodes"].append({
+                "number": str(int(latest["number"]) - 1),
+                "date": days_before(latest["date"], 7),
+                "estimated": True,
+            })
 
 
 def add_releases(animes, releases, now):

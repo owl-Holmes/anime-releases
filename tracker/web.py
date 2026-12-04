@@ -1,12 +1,17 @@
 """The only module that talks to the network."""
 
 import http.client
+import re
 import urllib.request
 
 from . import Blocked
 
 SOURCE_URL = "https://anime-sama.to/"
-JIKAN_URL = "https://api.jikan.moe/v4/anime"
+API_URL = "https://api.tenrai.org/v1/anime"
+ALLOWED = re.compile(
+    rf"{re.escape(SOURCE_URL)}(?:catalogue/[a-z0-9-]{{1,200}}/)?"
+    rf"|{re.escape(API_URL)}(?:\?[a-zA-Z0-9_.~%&=+-]+|/[0-9]{{1,7}}/episodes)"
+)
 MAX_BYTES = 5_000_000
 
 
@@ -22,8 +27,8 @@ OPENER = urllib.request.build_opener(NoRedirect)
 
 
 def fetch_text(url, content_type):
-    """Return the text served by one of the two allowed HTTPS addresses."""
-    if url != SOURCE_URL and not url.startswith(f"{JIKAN_URL}?"):
+    """Return the text served by one of the two allowed HTTPS sites."""
+    if not ALLOWED.fullmatch(url):
         raise Blocked("address not allowed")
     request = urllib.request.Request(url, headers={"User-Agent": "anime-release-tracker/1.0"})
     try:

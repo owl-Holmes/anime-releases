@@ -1,4 +1,4 @@
-"""Only plain text from the two allowed addresses may come in."""
+"""Only plain text from the two allowed sites may come in."""
 
 import http.client
 import unittest
@@ -43,7 +43,9 @@ class WebTest(unittest.TestCase):
             "http://anime-sama.to/",
             "https://anime-sama.to.evil.example/",
             "https://anime-sama.to/other",
-            "https://api.jikan.moe/v4/anime.evil",
+            "https://anime-sama.to/catalogue/../other/",
+            "https://api.tenrai.org/v1/anime.evil",
+            "https://api.tenrai.org/v1/anime/1/../../users",
             "file:///etc/passwd",
         ):
             with self.subTest(url), self.assertRaises(Blocked):

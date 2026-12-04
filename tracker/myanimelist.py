@@ -1,53 +1,27 @@
-"""Adds MyAnimeList covers, ratings and genres, through Jikan: a public API without keys."""
+"""Adds MyAnimeList details and dates, through Tenrai: a public API without keys."""
 
 import json
-import re
 import time
-import unicodedata
-from difflib import SequenceMatcher
+from itertools import chain
 from urllib.parse import urlencode
 
 from . import Blocked
-from .schema import GENRES, is_cover
-from .web import JIKAN_URL, fetch_text
+from .matching import best_match
+from .schema import GENRES, is_cover, is_date
+from .source import other_titles
+from .store import days_before
+from .web import API_URL, fetch_text
 
-MIN_SIMILARITY = 0.8
 MAX_LOOKUPS = 80  # Per run. The rest waits for the next one.
 MAX_FAILURES = 3  # After that, the service is considered down.
-DELAY = 1.1  # Seconds between requests. Jikan allows 60 per minute.
+DELAY = 1.1  # Seconds between requests, to stay polite.
+MAX_GAP = 30  # Days between two episodes. Beyond, the numbering must be different.
 
 
-def split_name(name):
-    """Split "Title 2nd Season Part 3" into ("title", 2, 3)."""
-    name = unicodedata.normalize("NFKC", name[:200]).casefold()
-    name = re.sub(r"([0-9]+)(?:st|nd|rd|th) season", r"season \1", name)
-    numbers = []
-    for word in ("season|saison", "part|partie"):
-        match = re.search(rf"\b(?:{word}) ([0-9]{{1,3}})\b", name)
-        numbers.append(int(match.group(1)) if match else 1)
-        if match:
-            name = name[: match.start()] + name[match.end():]
-    return " ".join(re.findall(r"\w+", name)), *numbers
-
-
-def similarity(name, wanted):
-    """Score a name. A close title is required, then the right season wins."""
-    title, season, part = split_name(name)
-    wanted_title, wanted_season, wanted_part = split_name(wanted)
-    ratio = SequenceMatcher(None, wanted_title, title).ratio()
-    if ratio < MIN_SIMILARITY:
-        return 0
-    return ratio + 2 * (season == wanted_season) + (part == wanted_part)
-
-
-def best_match(results, wanted):
-    """Return the search result closest to the wanted name, or None."""
-    best, best_score = None, 0
-    for result in results:
-        score = max(similarity(name["title"], wanted) for name in result["titles"])
-        if score > best_score:
-            best, best_score = result, score
-    return best
+def ask(address):
+    """Return the data the API serves at an address."""
+    time.sleep(DELAY)
+    return json.loads(fetch_text(f"{API_URL}{address}", "application/json"))["data"]
 
 
 def read_details(result):
@@ -62,27 +36,47 @@ def read_details(result):
     }
 
 
-def look_up(anime):
-    """Return the details of an anime's season, or {} if it is not found."""
-    query = urlencode({"q": anime["title"], "limit": 20, "sfw": "true"})
-    reply = fetch_text(f"{JIKAN_URL}?{query}", "application/json")
+def confirm_dates(anime, anime_id):
+    """Replace estimated dates with the real ones, when they are known."""
+    estimated = [episode for episode in anime["episodes"] if "estimated" in episode]
+    if not estimated:
+        return
+    aired = {str(entry["mal_id"]): entry["aired"] for entry in ask(f"/{int(anime_id)}/episodes")}
+    latest = anime["episodes"][0]["date"]
+    for episode in estimated:
+        # Only the day is known. Noon keeps it the same in most time zones.
+        date = f"{str(aired.get(episode['number']))[:10]}T12:00:00Z"
+        if is_date(date) and days_before(latest, MAX_GAP) < date < latest:
+            episode["date"] = date
+            del episode["estimated"]
+
+
+def complete(anime, page):
+    """Search an anime by its title, then by its other titles (often the English one)."""
     try:
-        match = best_match(json.loads(reply)["data"], f"{anime['title']} {anime['season']}")
-        return read_details(match) if match else {}
-    except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
-        raise Blocked("the Jikan format changed") from None
+        for title in chain([anime["title"]], other_titles(page)):
+            query = urlencode({"q": title, "limit": 20, "sfw": "true"})
+            match = best_match(ask(f"?{query}"), title, anime["season"])
+            if match:
+                anime.update(read_details(match))
+                confirm_dates(anime, match["mal_id"])
+                return
+    except (ValueError, KeyError, TypeError, AttributeError, OverflowError, RecursionError):
+        raise Blocked("the MyAnimeList API has a new format") from None
 
 
-def enrich(animes, changed):
-    """Complete new or incomplete animes. An outage only delays this step."""
+def enrich(animes, changed, pages):
+    """Complete new or incomplete animes. An outage only delays this step.
+
+    ``pages`` gives the source page of each title.
+    """
     failures = 0
     pending = [anime for anime in animes if anime in changed or not anime["cover"]]
     for anime in pending[:MAX_LOOKUPS]:
         try:
-            anime.update(look_up(anime))
+            complete(anime, pages.get(anime["title"], ""))
         except OSError:
             failures += 1
             if failures == MAX_FAILURES:
-                print("::warning::Jikan is unavailable: covers will be added later")
+                print("::warning::The MyAnimeList API is unavailable: covers will be added later")
                 return
-        time.sleep(DELAY)

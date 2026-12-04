@@ -1,10 +1,11 @@
 """The source page must be recognised, and hostile content dropped."""
 
 import unittest
+from unittest import mock
 
 from tests.samples import card, page
 from tracker import Blocked
-from tracker.source import MAX_RELEASES, parse_releases
+from tracker.source import MAX_RELEASES, other_titles, parse_releases
 
 
 class SourceTest(unittest.TestCase):
@@ -16,8 +17,8 @@ class SourceTest(unittest.TestCase):
             + card("Movie", "Film")
         )
         self.assertEqual(parse_releases(page(latest), []), [
-            {"title": "A & B", "season": "Saison 2", "episode": "9"},
-            {"title": "Double", "season": "", "episode": "9"},
+            {"title": "A & B", "season": "Saison 2", "episode": "9", "page": "/catalogue/x/"},
+            {"title": "Double", "season": "", "episode": "9", "page": "/catalogue/x/"},
         ])
 
     def test_blocks_another_site_or_format(self):
@@ -44,3 +45,19 @@ class SourceTest(unittest.TestCase):
         hostile = card("&lt;img src=x onerror=alert(1)&gt;") + card("a\u202eb")
         releases = parse_releases(page(hostile + card("Safe")), [])
         self.assertEqual([release["title"] for release in releases], ["Safe"])
+
+
+class OtherTitlesTest(unittest.TestCase):
+    def read(self, **reply):
+        """Return the other titles found in a made-up reply."""
+        with mock.patch("tracker.source.fetch_text", **reply):
+            return list(other_titles("/catalogue/x/"))
+
+    def test_reads_plain_titles_only(self):
+        html = '<p id="titreAlter" class="x">Blue &amp; Box, &lt;script&gt;, Ao</p>'
+        self.assertEqual(self.read(return_value=html), ["Blue & Box", "Ao"])
+
+    def test_never_stops_the_build(self):
+        self.assertEqual(self.read(return_value="<html>"), [])
+        for error in (TimeoutError(), Blocked("redirect")):
+            self.assertEqual(self.read(side_effect=error), [])

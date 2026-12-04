@@ -49,10 +49,11 @@ def is_date(value):
 
 
 def is_episode(value):
-    """Accept {"number": "12", "date": "2026-12-04T18:17:00Z"}."""
+    """Accept {"number": "12", "date": "2026-12-04T18:17:00Z"}, maybe with "estimated": true."""
     return (
         isinstance(value, dict)
-        and value.keys() == {"number", "date"}
+        and value.keys() | {"estimated"} == {"number", "date", "estimated"}
+        and value.get("estimated", True) is True
         and isinstance(value["number"], str)
         and EPISODE_NUMBER.fullmatch(value["number"]) is not None
         and is_date(value["date"])

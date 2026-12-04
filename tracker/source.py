@@ -1,6 +1,7 @@
 """Reads the source page and checks that it is still the site we know."""
 
 import re
+from html import unescape
 from html.parser import HTMLParser
 
 from . import Blocked
@@ -15,9 +16,11 @@ DAYS = {
     for day in ("Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche")
 }
 CARD_URL = re.compile(r"/catalogue/[^/<>\"'\s]{1,200}/")
+OTHER_TITLES = re.compile(r'<p id="titreAlter"[^<>]{0,200}>([^<>]{1,2000})</p>')
 MIN_CARDS = 20
 MAX_INVALID_SHARE = 0.1
 MAX_RELEASES = 300
+MAX_OTHER_TITLES = 3
 
 # A copycat site would not list the animes we already follow.
 MIN_FOLLOWED = 10
@@ -120,6 +123,7 @@ def read_release(card):
         "title": card["title"],
         "season": season,
         "episode": match.group(2) or match.group(1),
+        "page": card["url"],
     }
 
 
@@ -142,3 +146,16 @@ def parse_releases(html, animes):
 def latest_releases(animes):
     """Download the source page and return its latest releases."""
     return parse_releases(fetch_text(SOURCE_URL, "text/html"), animes)
+
+
+def other_titles(page):
+    """Yield the other titles of an anime. Its page is only read if they are needed."""
+    try:
+        html = fetch_text(SOURCE_URL + page.lstrip("/"), "text/html") if page else ""
+    except (OSError, Blocked):
+        return  # These titles are only a bonus: never stop the build for them.
+    match = OTHER_TITLES.search(html)
+    titles = unescape(match.group(1)).split(",") if match else []
+    for title in titles[:MAX_OTHER_TITLES]:
+        if title.strip() and is_plain_text(title, MAX_TITLE):
+            yield title.strip()

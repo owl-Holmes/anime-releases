@@ -27,6 +27,7 @@ class SchemaTest(unittest.TestCase):
             {"genres": ["Unknown"]}, {"genres": ["Action", "Action"]}, {"episodes": []}, {"extra": 1},
             {"episodes": [{"number": "1<", "date": "2026-12-04T18:17:00Z"}]},
             {"episodes": [{"number": "1", "date": "yesterday"}]},
+            {"episodes": [{**ANIME["episodes"][0], "estimated": "<b>"}]},
             {"episodes": [{"number": "1", "date": "2026-12-04"}]},
         ):
             with self.subTest(change), self.assertRaises(Blocked):
@@ -41,6 +42,14 @@ class StoreTest(unittest.TestCase):
         store.add_releases(animes, [{**release, "episode": "10"}], "2026-12-04T18:17:00Z")
         self.assertEqual(len(animes), 1)
         self.assertEqual([e["number"] for e in animes[0]["episodes"]], ["10", "9"])
+
+    def test_estimates_the_previous_episode_once(self):
+        animes = [{"episodes": [{"number": n, "date": "2026-12-04T18:17:00Z"}]} for n in ("9", "1")]
+        store.add_previous_episodes(animes)
+        store.add_previous_episodes(animes)
+        previous = {"number": "8", "date": "2026-11-27T18:17:00Z", "estimated": True}
+        self.assertEqual(animes[0]["episodes"][1:], [previous])
+        self.assertEqual(len(animes[1]["episodes"]), 1)
 
     def test_newest_release_comes_first(self):
         animes = []

@@ -7,10 +7,12 @@ import urllib.request
 from . import Blocked
 
 SOURCE_URL = "https://anime-sama.to/"
+RELEASES_URL = f"{SOURCE_URL}nouveautes/?type=episodes&filtre=VOSTFR&page="
 API_URL = "https://api.tenrai.org/v1/anime"
 ALLOWED = re.compile(
-    rf"{re.escape(SOURCE_URL)}(?:catalogue/[a-z0-9-]{{1,200}}/)?"
-    rf"|{re.escape(API_URL)}(?:\?[a-zA-Z0-9_.~%&=+-]+|/[0-9]{{1,7}}/episodes)"
+    rf"{re.escape(RELEASES_URL)}[1-9]"
+    rf"|{re.escape(SOURCE_URL)}catalogue/[a-z0-9-]{{1,200}}/"
+    rf"|{re.escape(API_URL)}\?[a-zA-Z0-9_.~%&=+-]+"
 )
 MAX_BYTES = 5_000_000
 

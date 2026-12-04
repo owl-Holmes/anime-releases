@@ -45,10 +45,10 @@ function rating(anime) {
   return element("div", "rating", stars, anime.rating ? anime.rating.toFixed(1) : "-");
 }
 
-/** One episode number and its release date. Estimated dates start with "~". */
-function episode({ number, date, estimated }) {
+/** One episode number and its release date. */
+function episode({ number, date }) {
   const day = new Date(date).toLocaleDateString("en-US", DATE_FORMAT);
-  return element("div", "episode", element("b", "", number.padStart(2, "0")), estimated ? `~${day}` : day);
+  return element("div", "episode", element("b", "", number.padStart(2, "0")), day);
 }
 
 /** An anime with its cover, rating and latest episodes. */

@@ -27,7 +27,7 @@ class SchemaTest(unittest.TestCase):
             {"genres": ["Unknown"]}, {"genres": ["Action", "Action"]}, {"episodes": []}, {"extra": 1},
             {"episodes": [{"number": "1<", "date": "2026-12-04T18:17:00Z"}]},
             {"episodes": [{"number": "1", "date": "yesterday"}]},
-            {"episodes": [{**ANIME["episodes"][0], "estimated": "<b>"}]},
+            {"episodes": [{**ANIME["episodes"][0], "extra": 1}]},
             {"episodes": [{"number": "1", "date": "2026-12-04"}]},
         ):
             with self.subTest(change), self.assertRaises(Blocked):
@@ -36,26 +36,21 @@ class SchemaTest(unittest.TestCase):
 
 class StoreTest(unittest.TestCase):
     def test_adds_each_episode_once(self):
-        animes, release = [], {"title": "A", "season": "", "episode": "9"}
-        self.assertEqual(len(store.add_releases(animes, [release], "2026-12-03T18:17:00Z")), 1)
-        self.assertEqual(store.add_releases(animes, [release], "2026-12-04T18:17:00Z"), [])
-        store.add_releases(animes, [{**release, "episode": "10"}], "2026-12-04T18:17:00Z")
+        animes = []
+        release = {"title": "A", "season": "", "episode": "9", "date": "2026-12-03T18:17:00Z"}
+        self.assertEqual(len(store.add_releases(animes, [release])), 1)
+        self.assertEqual(store.add_releases(animes, [release]), [])
+        store.add_releases(animes, [{**release, "episode": "10"}])
         self.assertEqual(len(animes), 1)
         self.assertEqual([e["number"] for e in animes[0]["episodes"]], ["10", "9"])
 
-    def test_estimates_the_previous_episode_once(self):
-        animes = [{"episodes": [{"number": n, "date": "2026-12-04T18:17:00Z"}]} for n in ("9", "1")]
-        store.add_previous_episodes(animes)
-        store.add_previous_episodes(animes)
-        previous = {"number": "8", "date": "2026-11-27T18:17:00Z", "estimated": True}
-        self.assertEqual(animes[0]["episodes"][1:], [previous])
-        self.assertEqual(len(animes[1]["episodes"]), 1)
-
     def test_newest_release_comes_first(self):
         animes = []
-        releases = [{"title": t, "season": "", "episode": "1"} for t in ("New", "Old")]
-        store.add_releases(animes, releases, "2026-12-04T18:17:00Z")
-        self.assertEqual([anime["title"] for anime in animes], ["New", "Old"])
+        store.add_releases(animes, [
+            {"title": title, "season": "", "episode": "1", "date": f"2026-12-0{day}T18:17:00Z"}
+            for title, day in (("Old", 1), ("New", 4), ("Middle", 2))
+        ])
+        self.assertEqual([anime["title"] for anime in animes], ["New", "Middle", "Old"])
 
     def test_saved_data_can_be_loaded(self):
         with tempfile.TemporaryDirectory() as folder:

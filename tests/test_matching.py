@@ -20,7 +20,7 @@ class MatchingTest(unittest.TestCase):
         results = [("Blue Box", True), ("Blue Box 2nd Season",), ("Blue Box Season 3",)]
         self.check("Blue Box", "S1", results, "Blue Box")
         self.check("Blue Box", "S2", results, "Blue Box 2nd Season")
-        self.check("Blue Box", "Saison 3", results, "Blue Box Season 3")
+        self.check("Blue Box", "S3 Partie 2", results, "Blue Box Season 3")
 
     def test_understands_arc_names(self):
         results = [("Rev",), ("Rev 3rd Season",), ("Rev x Fury",), ("Rev: Final War", True)]

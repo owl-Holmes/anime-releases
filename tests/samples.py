@@ -1,10 +1,8 @@
 """Made-up data shared by the tests. Nothing here touches the network."""
 
-from tracker.source import DAYS
-
 ANIME = {
     "title": "A",
-    "season": "Saison 1",
+    "season": "S1",
     "cover": "https://cdn.myanimelist.net/images/anime/1015/138006.jpg",
     "rating": 4.1,
     "genres": ["Action"],
@@ -12,26 +10,20 @@ ANIME = {
 }
 
 
-def card(title, info="Saison 1 · Épisode 1", language="vostfr"):
+def card(title, info="S1 · Épisode 1", language="vostfr"):
     """Return the HTML of one anime card."""
     return (
         f'<div class="as-carte" data-url="/catalogue/x/" data-nom="{title}">'
         f'<a class="as-carte-lien" href="/catalogue/x/saison1/{language}/"><div><img src="x"></div>'
         f'<div><h3>{title}</h3><div class="as-carte-info"><svg><path d="M6"/></svg>'
-        f'<span>{info}</span><span class="as-carte-temps">10h20</span></div></div></a></div>'
+        f'<span>{info}</span><span class="as-carte-temps">18:17</span></div></div></a></div>'
     )
 
 
-def page(latest, heading="Anime-Sama : streaming", days=tuple(sorted(DAYS))):
-    """Return a whole source page with the given latest releases."""
-    planning = "".join(
-        f'<div id="{day}">{"".join(card(f"{day} {i}") for i in range(4))}</div>' for day in days
-    )
-    # Like the real page, other sections hold cards without any episode.
-    catalogue = card("Catalogue").replace("as-carte-info", "other") * 100
+def page(latest, title="Derniers épisodes ajoutés | Anime-Sama", day="Mercredi 2 décembre"):
+    """Return a whole source page with the given latest releases, then older ones."""
+    older = "".join(card(f"Dubbed {i}", language="vf") for i in range(20))
     return (
-        f"<h1>{heading}</h1>{planning}"
-        f'<div id="containerAjoutsAnimes"><script>"<div>"</script>{latest}</div>'
-        f'<div id="containerAjoutsScans">{card("Scan")}</div>'
-        f'<div id="containerClassiques">{catalogue}</div>'
+        f'<title>{title}</title><h2 class="nv-jour">{day}</h2>'
+        f'<div><script>"<div>"</script>{latest}{older}</div>'
     )

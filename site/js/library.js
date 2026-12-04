@@ -1,7 +1,7 @@
 /** Chooses which animes to show. Pure functions, without any access to the page. */
 
 const DAY = 24 * 60 * 60 * 1000;
-const AIRING_DAYS = 30; // Without a release for this long, an anime is no longer airing.
+const AIRING_DAYS = 8; // The home page shows a whole week, plus the rest of its first day.
 const NEW_DAYS = 3; // The NEW badge stays for 72 hours after a release.
 export const PAGE_SIZE = 16;
 

@@ -33,9 +33,9 @@ class UpdateTest(unittest.TestCase):
         return log.getvalue()
 
     def test_publishes_new_releases(self):
-        self.run_update(page(card("A", "Saison 2 · Épisode 9")))
+        self.run_update(page(card("A", "S2 · Épisode 9")))
         [anime] = store.load(self.data)
-        self.assertEqual((anime["title"], anime["season"]), ("A", "Saison 2"))
+        self.assertEqual((anime["title"], anime["season"]), ("A", "S2"))
 
     def test_hostile_text_reaches_neither_the_data_nor_the_log(self):
         hostile = card("&lt;script&gt;steal()&lt;/script&gt;") + card("::add-mask::&lt;b&gt;")
@@ -46,6 +46,6 @@ class UpdateTest(unittest.TestCase):
 
     def test_a_blocked_build_leaves_the_data_untouched(self):
         with self.assertRaises(SystemExit) as caught:
-            self.run_update("<h1>Domain for sale</h1>")
+            self.run_update("<title>Domain for sale</title>")
         self.assertIn("Build blocked", str(caught.exception))
         self.assertEqual(self.data.read_text(), "[]")

@@ -21,7 +21,7 @@ def reply(body, content_type="text/html"):
 class WebTest(unittest.TestCase):
     def test_returns_text(self):
         with reply("é".encode()):
-            self.assertEqual(web.fetch_text(web.SOURCE_URL, "text/html"), "é")
+            self.assertEqual(web.fetch_text(f"{web.RELEASES_URL}1", "text/html"), "é")
 
     def test_blocks_redirects(self):
         with self.assertRaises(Blocked):
@@ -36,13 +36,14 @@ class WebTest(unittest.TestCase):
         }
         for name, (body, content_type) in replies.items():
             with self.subTest(name), reply(body, content_type), self.assertRaises(Blocked):
-                web.fetch_text(web.SOURCE_URL, "text/html")
+                web.fetch_text(f"{web.RELEASES_URL}1", "text/html")
 
     def test_blocks_other_addresses(self):
         for url in (
             "http://anime-sama.to/",
             "https://anime-sama.to.evil.example/",
             "https://anime-sama.to/other",
+            f"{web.RELEASES_URL}1/../../other",
             "https://anime-sama.to/catalogue/../other/",
             "https://api.tenrai.org/v1/anime.evil",
             "https://api.tenrai.org/v1/anime/1/../../users",
@@ -55,5 +56,5 @@ class WebTest(unittest.TestCase):
         broken = http.client.BadStatusLine("##[add-mask]x")
         with mock.patch.object(web.OPENER, "open", side_effect=broken):
             with self.assertRaises(ConnectionError) as caught:
-                web.fetch_text(web.SOURCE_URL, "text/html")
+                web.fetch_text(f"{web.RELEASES_URL}1", "text/html")
         self.assertNotIn("add-mask", str(caught.exception))

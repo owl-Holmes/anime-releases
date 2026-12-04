@@ -5,6 +5,7 @@ import unicodedata
 from difflib import SequenceMatcher
 
 MIN_SIMILARITY = 0.85
+PART_LABEL = re.compile(r"\s*\bpartie [0-9]{1,3}$", re.I)
 SEASON_LABEL = re.compile(r"(?:s|saison ?)([0-9]{1,3})", re.I)
 
 
@@ -20,7 +21,8 @@ def split_name(name):
 
 
 def split_wanted(title, label):
-    """Do the same for a title and its season label: "S4", "Saison 4" or "Steel Ball Run"."""
+    """Do the same for a title and its season label: "S4 Partie 2" or "Steel Ball Run"."""
+    label = PART_LABEL.sub("", label)
     number = SEASON_LABEL.fullmatch(label)
     if number:
         return split_name(title)[0], int(number.group(1))

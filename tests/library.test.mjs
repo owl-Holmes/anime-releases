@@ -14,7 +14,7 @@ function anime(title, daysAgo, genres = [], rating = null) {
 
 const ANIMES = [
   anime("Zed", 0, ["Action"], 4.5),
-  anime("Bee", 10, ["Slice of Life"], 3),
+  anime("Bee", 7, ["Slice of Life"], 3),
   anime("Old", 90),
 ];
 const titles = (fields) =>
@@ -25,8 +25,8 @@ test("badges depend on the latest release", () => {
   const released = (date) => ({ episodes: [{ date: "2020-01-01" }, { date }] });
   assert.equal(isNew(released("2026-12-01T12:01:00Z"), now), true);
   assert.equal(isNew(released("2026-12-01T12:00:00Z"), now), false);
-  assert.equal(isAiring(released("2026-11-10"), now), true);
-  assert.equal(isAiring(released("2026-10-01"), now), false);
+  assert.equal(isAiring(released("2026-11-27"), now), true);
+  assert.equal(isAiring(released("2026-11-26"), now), false);
 });
 
 test("each address shows its own animes", () => {

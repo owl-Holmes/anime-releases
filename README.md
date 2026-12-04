@@ -7,10 +7,8 @@ It hosts no video and links to no streaming site. GitHub Actions updates it ever
 
 ## How it works
 
-1. `fetch` runs the tests, checks the source page and reads the new releases.
+1. `fetch` runs the tests, checks the source site and reads the releases of the last four weeks.
    Covers, ratings and genres come from MyAnimeList, through the public [Tenrai](https://tenrai.org) API.
-   The previous episode of an anime found mid-season is dated from there too. Without a known date,
-   it is estimated one week earlier and shown with a `~`.
 2. `save` validates the data again and commits it to `site/data.json`.
 3. `deploy` publishes the `site` folder to GitHub Pages.
 
@@ -24,8 +22,9 @@ A second workflow, `refresh.yml`, starts this one every two hours. To stop it, d
 | Path | Role |
 | --- | --- |
 | `tracker/web.py` | Downloads text. The only module that uses the network |
-| `tracker/source.py` | Checks and reads the source page |
-| `tracker/myanimelist.py` | Adds the cover, rating, genres and missing dates |
+| `tracker/source.py` | Checks the source site and reads its releases |
+| `tracker/page.py` | Turns the source's HTML into plain text |
+| `tracker/myanimelist.py` | Adds the cover, rating and genres |
 | `tracker/tenrai.py` | Reads the MyAnimeList data and checks every value |
 | `tracker/matching.py` | Finds the right season among the search results |
 | `tracker/schema.py` | Rules that published data must follow |
@@ -66,7 +65,7 @@ python -m http.server --directory site  # Preview at http://localhost:8000
 - The page only runs its own scripts, and data is never interpreted as HTML.
 
 When the build stops because the source really changed, check the site by hand, then update
-the expected format at the top of `tracker/source.py`.
+the expected format at the top of `tracker/source.py`, or the address in `tracker/web.py`.
 
 ## Disclaimer
 

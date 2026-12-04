@@ -7,22 +7,18 @@
 import sys
 import traceback
 import urllib.error
-from datetime import datetime, timezone
 from pathlib import Path
 
 from . import Blocked, myanimelist, source, store
-from .schema import DATE_FORMAT
 
 DATA = Path(__file__).resolve().parent.parent / "site" / "data.json"
 
 
 def update():
     """Add the latest releases to the published data."""
-    now = datetime.now(timezone.utc).strftime(DATE_FORMAT)
     animes = store.load(DATA)
     releases = source.latest_releases(animes)
-    changed = store.add_releases(animes, releases, now)
-    store.add_previous_episodes(animes)
+    changed = store.add_releases(animes, releases)
     pages = {release["title"]: release["page"] for release in releases}
     myanimelist.enrich(animes, changed, pages)
     store.save(DATA, animes)

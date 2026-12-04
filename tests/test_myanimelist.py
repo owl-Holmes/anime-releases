@@ -11,18 +11,15 @@ from tracker import myanimelist
 
 COVER = "https://cdn.myanimelist.net/images/anime/1/1.jpg"
 MATCH = {
-    "id": 7, "airing": True, "titles": ["Blue Box"],
+    "airing": True, "titles": ["Blue Box"],
     "cover": COVER, "rating": 4.5, "genres": ["School"],
 }
-LATEST = {"number": "9", "date": "2026-12-04T18:17:00Z"}
-ESTIMATED = {"number": "8", "date": "2026-11-27T18:17:00Z", "estimated": True}
 
 
-def complete(*searches, dates=None, other_titles=(), **changes):
+def complete(*searches, other_titles=(), **changes):
     """Complete an anime, with made-up search results."""
     anime = {**ANIME, "title": "Blue Box", **changes}
     with mock.patch.object(myanimelist.tenrai, "search", side_effect=searches), \
-            mock.patch.object(myanimelist.tenrai, "air_dates", return_value=dates), \
             mock.patch.object(myanimelist, "other_titles", return_value=other_titles):
         myanimelist.complete(anime, "")
     return anime
@@ -36,16 +33,6 @@ class CompleteTest(unittest.TestCase):
     def test_missing_details_never_erase_known_ones(self):
         anime = complete([{**MATCH, "cover": None, "rating": None, "genres": []}])
         self.assertEqual(anime, {**ANIME, "title": "Blue Box"})
-
-    def test_confirms_only_plausible_dates(self):
-        real = {"number": "8", "date": "2026-11-26T12:00:00Z"}
-        for date, expected in (
-            (real["date"], real), ("2020-01-01T12:00:00Z", ESTIMATED),
-            ("2027-01-01T12:00:00Z", ESTIMATED), (None, ESTIMATED),
-        ):
-            with self.subTest(date):
-                anime = complete([MATCH], dates={"8": date}, episodes=[LATEST, dict(ESTIMATED)])
-                self.assertEqual(anime["episodes"], [LATEST, expected])
 
 
 class EnrichTest(unittest.TestCase):

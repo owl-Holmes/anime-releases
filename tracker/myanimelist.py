@@ -1,4 +1,4 @@
-"""Completes the animes with their MyAnimeList cover, rating, genres and missing dates."""
+"""Completes the animes with their MyAnimeList cover, rating and genres."""
 
 import time
 from itertools import chain
@@ -6,25 +6,9 @@ from itertools import chain
 from . import tenrai
 from .matching import best_match
 from .source import other_titles
-from .store import days_before
 
 MAX_SECONDS = 300  # Per run. The rest waits for the next one.
 MAX_FAILURES = 3  # After that, the service is considered down.
-MAX_GAP = 30  # Days between two episodes. Beyond, the numbering must be different.
-
-
-def confirm_dates(anime, anime_id):
-    """Replace estimated dates with the real ones, when they are known."""
-    estimated = [episode for episode in anime["episodes"] if "estimated" in episode]
-    if not estimated:
-        return
-    aired = tenrai.air_dates(anime_id)
-    latest = anime["episodes"][0]["date"]
-    for episode in estimated:
-        date = aired.get(episode["number"])
-        if date and days_before(latest, MAX_GAP) < date < latest:
-            episode["date"] = date
-            del episode["estimated"]
 
 
 def complete(anime, page):
@@ -36,7 +20,6 @@ def complete(anime, page):
             anime.update({
                 field: match[field] for field in ("cover", "rating", "genres") if match[field]
             })
-            confirm_dates(anime, match["id"])
             return
 
 

@@ -8,7 +8,6 @@ from tracker import Blocked, tenrai
 
 COVER = "https://cdn.myanimelist.net/images/anime/1/1.jpg"
 ENTRY = {
-    "mal_id": 7,
     "airing": True,
     "titles": [{"title": "Blue Box"}],
     "images": {"jpg": {"image_url": COVER}},
@@ -30,13 +29,13 @@ def call(function, argument, reply):
 class TenraiTest(unittest.TestCase):
     def test_keeps_only_the_needed_values(self):
         self.assertEqual(call(tenrai.search, "Blue Box", [ENTRY]), [{
-            "id": 7, "airing": True, "titles": ["Blue Box"],
+            "airing": True, "titles": ["Blue Box"],
             "cover": COVER, "rating": 4.1, "genres": ["Action", "School"],
         }])
 
     def test_blocks_unexpected_values(self):
         for change in (
-            {"mal_id": "7/../../users"}, {"mal_id": True}, {"mal_id": -1}, {"airing": "yes"},
+            {"airing": "yes"}, {"airing": 1},
             {"titles": [{"title": 1}]}, {"titles": None}, {"genres": [{"name": ["Action"]}]},
             {"score": -1}, {"score": 11}, {"score": 1e999}, {"score": float("nan")}, {"score": "8"},
             {"images": {"jpg": {"image_url": "https://evil.example/x.jpg"}}},
@@ -57,12 +56,3 @@ class TenraiTest(unittest.TestCase):
         for reply in ("<html>", "[]", "[" * 100_000, '{"data": {}}', '{"data": [1]}', '{"data": [{}]}'):
             with self.subTest(reply[:20]), self.assertRaises(Blocked):
                 call(tenrai.search, "Blue Box", reply)
-
-    def test_reads_only_real_dates(self):
-        episodes = [{"mal_id": 8, "aired": "2026-11-27T00:00:00+00:00"}, {"mal_id": 9, "aired": None}]
-        self.assertEqual(
-            call(tenrai.air_dates, 7, episodes), {"8": "2026-11-27T12:00:00Z", "9": None}
-        )
-        for aired in ("<script>", "2026-99-99", 5):
-            with self.subTest(aired), self.assertRaises(Blocked):
-                call(tenrai.air_dates, 7, [{"mal_id": 8, "aired": aired}])

@@ -27,8 +27,11 @@ def page(latest, heading="Anime-Sama : streaming", days=tuple(sorted(DAYS))):
     planning = "".join(
         f'<div id="{day}">{"".join(card(f"{day} {i}") for i in range(4))}</div>' for day in days
     )
+    # Like the real page, other sections hold cards without any episode.
+    catalogue = card("Catalogue").replace("as-carte-info", "other") * 100
     return (
         f"<h1>{heading}</h1>{planning}"
         f'<div id="containerAjoutsAnimes"><script>"<div>"</script>{latest}</div>'
         f'<div id="containerAjoutsScans">{card("Scan")}</div>'
+        f'<div id="containerClassiques">{catalogue}</div>'
     )

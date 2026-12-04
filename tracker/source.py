@@ -16,7 +16,7 @@ DAYS = {
 }
 CARD_URL = re.compile(r"/catalogue/[^/<>\"'\s]{1,200}/")
 MIN_CARDS = 20
-MIN_VALID_SHARE = 0.9
+MAX_INVALID_SHARE = 0.1
 MAX_RELEASES = 300
 
 # A copycat site would not list the animes we already follow.
@@ -77,14 +77,21 @@ class PageParser(HTMLParser):
             self.cards[-1]["info"] += f" {data}"
 
 
-def is_well_formed(card):
-    """Tell whether a card has every part we expect."""
-    return (
-        card["title"] != ""
-        and card["info"].strip() != ""
-        and CARD_URL.fullmatch(card["url"]) is not None
-        and card["link"].startswith(card["url"])
-    )
+# What every card must have, with how to check it.
+CARD_PARTS = {
+    "title": lambda card: card["title"] != "",
+    "info": lambda card: card["info"].strip() != "",
+    "address": lambda card: CARD_URL.fullmatch(card["url"]) is not None,
+    "link": lambda card: card["link"].startswith(card["url"]),
+}
+
+
+def check_cards(cards):
+    """Raise ``Blocked`` if too many cards lack an expected part."""
+    missing = {part: sum(not check(card) for card in cards) for part, check in CARD_PARTS.items()}
+    if len(cards) < MIN_CARDS or max(missing.values()) > MAX_INVALID_SHARE * len(cards):
+        counts = ", ".join(f"{count} without {part}" for part, count in missing.items())
+        raise Blocked(f"the anime cards have a new format ({len(cards)} cards: {counts})")
 
 
 def check_page(page, animes):
@@ -93,9 +100,7 @@ def check_page(page, animes):
         raise Blocked("the site name is gone: this may be another site")
     if not (DAYS | {LATEST}) <= page.sections:
         raise Blocked("expected sections are missing: the page format changed")
-    valid = sum(map(is_well_formed, page.cards))
-    if len(page.cards) < MIN_CARDS or valid < MIN_VALID_SHARE * len(page.cards):
-        raise Blocked("the anime cards have a new format")
+    check_cards([card for card in page.cards if card["section"] in DAYS | {LATEST}])
     followed = {anime["title"] for anime in animes}
     listed = {card["title"] for card in page.cards}
     if len(followed) >= MIN_FOLLOWED and len(followed & listed) < MIN_STILL_LISTED:
@@ -123,10 +128,14 @@ def parse_releases(html, animes):
     page = PageParser()
     page.feed(html)
     check_page(page, animes)
-    cards = [c for c in page.cards if c["section"] == LATEST and "/vostfr" in c["link"]]
-    releases = [release for release in map(read_release, cards) if release]
+    latest = [card for card in page.cards if card["section"] == LATEST]
+    subtitled = [card for card in latest if "/vostfr" in card["link"]]
+    releases = [release for release in map(read_release, subtitled) if release]
     if not 0 < len(releases) <= MAX_RELEASES:
-        raise Blocked("unexpected number of releases: the page format changed")
+        raise Blocked(
+            f"unexpected number of releases ({len(latest)} latest cards, "
+            f"{len(subtitled)} subtitled, {len(releases)} with an episode)"
+        )
     return releases
 
 

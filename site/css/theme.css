@@ -1,0 +1,35 @@
+/* Light and dark colours, and the transition between them. */
+
+:root {
+  --page: #fff; /* Page and field background. */
+  --hover: #f7f7f8; /* Hovered rows. */
+  --text: #333; /* Main text. */
+  --label: #666; /* Navigation text. */
+  --muted: #888; /* Secondary text. */
+  --ink: #0c0c10; /* Shapes and icons. */
+  --line: #ebebeb; /* Borders and placeholders. */
+  --outline: #ccc; /* Empty stars and fields. */
+  --accent: #2370d8; /* Links and highlights. */
+  --logo: #2f7be6; /* Blue half of the logo. */
+  --star: #dd4b42; /* Rating stars. */
+  --new: #e02b2b; /* NEW badge. */
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #17171c;
+  --hover: #202027;
+  --text: #ececf1;
+  --label: #b9b9c3;
+  --muted: #9d9da8;
+  --ink: #ececf1;
+  --line: #2d2d36;
+  --outline: #5a5a66;
+  --accent: #6ba5ff;
+}
+
+/* js/theme.js grows the new theme from the button, above the old one. */
+::view-transition-old(root), ::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

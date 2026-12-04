@@ -1,0 +1,40 @@
+"""The only module that talks to the network."""
+
+import http.client
+import urllib.request
+
+from . import Blocked
+
+SOURCE_URL = "https://anime-sama.to/"
+JIKAN_URL = "https://api.jikan.moe/v4/anime"
+MAX_BYTES = 5_000_000
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuses redirects, so a moved or hijacked domain cannot send us elsewhere."""
+
+    def redirect_request(self, *args):
+        raise Blocked("the site redirects to another address")
+
+
+OPENER = urllib.request.build_opener(NoRedirect)
+
+
+def fetch_text(url, content_type):
+    """Return the text served by one of the two allowed HTTPS addresses."""
+    if url != SOURCE_URL and not url.startswith(f"{JIKAN_URL}?"):
+        raise Blocked("address not allowed")
+    request = urllib.request.Request(url, headers={"User-Agent": "anime-release-tracker/1.0"})
+    try:
+        with OPENER.open(request, timeout=30) as response:
+            if response.headers.get_content_type() != content_type:
+                raise Blocked("unexpected content type")
+            body = response.read(MAX_BYTES + 1)
+    except http.client.HTTPException:
+        raise ConnectionError("invalid HTTP reply") from None
+    if len(body) > MAX_BYTES:
+        raise Blocked("the reply is too large")
+    try:
+        return body.decode("utf-8")
+    except UnicodeDecodeError:
+        raise Blocked("the reply is not UTF-8 text") from None

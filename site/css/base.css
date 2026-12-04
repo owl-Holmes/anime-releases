@@ -1,0 +1,133 @@
+/* Page layout and elements shared by every view. */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 14px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+.wrap {
+  width: min(1130px, 100% - 40px);
+  margin: 0 auto;
+}
+
+svg {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+#more::after, summary::before {
+  content: "";
+  display: inline-block;
+  border: solid transparent;
+  border-width: 6px 0 6px 10px;
+  border-left-color: var(--label);
+}
+
+#more[aria-expanded="true"]::after, [open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 743px) 335px;
+  justify-content: space-between;
+  column-gap: 40px;
+  padding: 52px 0;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  height: 31px;
+  border-bottom: 2px solid var(--line);
+}
+
+.heading::before {
+  content: "";
+  width: 35px;
+  height: 31px;
+  margin-right: 16px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 31px 0, 31px 11px, 35px 15px, 31px 19px, 31px 100%, 0 100%);
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.tab {
+  height: 33px;
+  margin-left: auto;
+  padding: 0 10px;
+  border-bottom: 3px solid var(--ink);
+  color: var(--accent);
+}
+
+aside {
+  padding-top: 16px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  height: 49px;
+  padding: 0 14px 0 17px;
+  border: 2px solid;
+  border-color: #5b5573 #a79bc9 #a79bc9 #5b5573;
+  border-radius: 10px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 13px "Open Sans", Arial, sans-serif;
+}
+
+.search:focus-within {
+  box-shadow: 0 0 0 3px #a79bc955;
+}
+
+.search svg {
+  width: 20px;
+}
+
+@media (max-width: 1000px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 28px 0;
+  }
+
+  aside {
+    order: -1;
+    padding: 0;
+  }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only our own scripts may run, and text can never be turned into HTML. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' https://cdn.myanimelist.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>MyAnimes - Sorties d'animes VOSTFR</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@800&family=Russo+One&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/content.css">
+  <script src="js/theme.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <svg hidden><g id="search-icon"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></g></svg>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#/"><span>MY</span>ANIME<b>S</b></a>
+      <nav>
+        <a href="#/">Accueil</a>
+        <a href="#/liste">Liste</a>
+        <a href="#/nouveau">Nouveau</a>
+        <a href="#/recherche">Recherche av</a>
+      </nav>
+      <button id="theme-button" class="round" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      </button>
+      <button id="search-button" class="round" type="button" aria-label="Rechercher">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#search-icon"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="genres">
+    <div class="wrap">
+      <div class="row">
+        <nav id="genres"></nav>
+        <button id="more" type="button" aria-expanded="false" aria-controls="more-genres">Plus</button>
+      </div>
+      <nav id="more-genres" hidden></nav>
+    </div>
+  </div>
+
+  <div class="wrap page">
+    <main>
+      <div class="heading">
+        <h1 id="title">En cours</h1>
+        <span class="tab">VOSTFR</span>
+      </div>
+      <form id="filters" hidden>
+        <label>Genre <select id="genre"><option value="">Tous</option></select></label>
+        <label>Note minimum
+          <select id="rating">
+            <option value="0">Toutes</option>
+            <option value="3">3</option>
+            <option value="3.5">3.5</option>
+            <option value="4">4</option>
+          </select>
+        </label>
+      </form>
+      <div id="list"></div>
+      <nav id="pages" aria-label="Pages" hidden>
+        <button id="previous" type="button">Précédent</button>
+        <span id="page"></span>
+        <button id="next" type="button">Suivant</button>
+      </nav>
+      <p id="empty" hidden></p>
+    </main>
+    <aside>
+      <label class="search">
+        <input id="search" type="search" placeholder="Rechercher en VOSTFR..." aria-label="Rechercher en VOSTFR">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#search-icon"/></svg>
+      </label>
+    </aside>
+  </div>
+</body>
+</html>

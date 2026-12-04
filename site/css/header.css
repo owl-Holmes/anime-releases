@@ -1,0 +1,153 @@
+/* Top banner and genre bar. */
+
+.top {
+  background: linear-gradient(100deg, #060608, #0c0b11 50%, #151518);
+  color: #fff;
+}
+
+.top .wrap {
+  display: flex;
+  align-items: center;
+  min-height: 113px;
+}
+
+.logo {
+  margin-right: 67px;
+  font: 400 min(42px, 10vw)/1 "Russo One", Bahnschrift, Arial, sans-serif;
+}
+
+.logo b {
+  font-family: "Exo 2", Bahnschrift, Arial, sans-serif;
+  font-weight: 800;
+}
+
+.logo:hover {
+  color: #fff;
+}
+
+.logo span {
+  color: var(--logo);
+}
+
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 41px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.round {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+.round svg {
+  width: 18px;
+  stroke: #0c0c10;
+}
+
+.round + .round {
+  margin-left: 12px;
+}
+
+#theme-button svg {
+  stroke-width: 2;
+}
+
+[data-theme="light"] .sun, [data-theme="dark"] .moon {
+  display: none;
+}
+
+.genres {
+  border-bottom: 1px solid var(--line);
+  color: var(--label);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.genres .wrap {
+  padding: 20px 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 41px;
+}
+
+#genres, #more-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 41px;
+}
+
+#more-genres {
+  padding-top: 16px;
+}
+
+[aria-current] {
+  color: var(--accent);
+}
+
+#more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#more::after {
+  margin-left: 10px;
+}
+
+@media (max-width: 1000px) {
+  .top .wrap {
+    flex-wrap: wrap;
+    gap: 16px 8px;
+    padding: 20px 0;
+  }
+
+  .logo {
+    margin-right: 0;
+  }
+
+  .round + .round {
+    margin-left: 0;
+  }
+
+  .top nav {
+    order: 1;
+    width: 100%;
+    gap: 8px 24px;
+  }
+
+  .genres .wrap {
+    padding: 14px 0;
+  }
+
+  .row {
+    gap: 24px;
+  }
+
+  #genres, #more-genres {
+    gap: 10px 24px;
+  }
+
+  #more-genres {
+    padding-top: 10px;
+  }
+}

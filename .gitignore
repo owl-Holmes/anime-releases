@@ -1,0 +1,46 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+credentials.*
+
+# Editors and local tools
+.vscode/
+.idea/
+.vs/
+*.iml
+*.sublime-*
+*.swp
+*~
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+coverage/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+tmp/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini

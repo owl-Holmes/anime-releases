@@ -1,5 +1,33 @@
 [
  {
+  "title": "Tougen Anki",
+  "season": "S2",
+  "cover": "https://cdn.myanimelist.net/images/anime/1332/160435.jpg",
+  "rating": null,
+  "genres": [
+   "Comedy",
+   "Fantasy"
+  ],
+  "episodes": [
+   {
+    "number": "10",
+    "date": "2026-12-04T22:49:35Z"
+   },
+   {
+    "number": "9",
+    "date": "2026-11-27T17:13:00Z"
+   },
+   {
+    "number": "8",
+    "date": "2026-11-20T17:09:00Z"
+   },
+   {
+    "number": "7",
+    "date": "2026-11-13T18:37:00Z"
+   }
+  ]
+ },
+ {
   "title": "Tokyo Revengers",
   "season": "S4",
   "cover": "https://cdn.myanimelist.net/images/anime/1321/159720.jpg",
@@ -1552,30 +1580,6 @@
    {
     "number": "5",
     "date": "2026-11-07T10:39:00Z"
-   }
-  ]
- },
- {
-  "title": "Tougen Anki",
-  "season": "S2",
-  "cover": "https://cdn.myanimelist.net/images/anime/1332/160435.jpg",
-  "rating": null,
-  "genres": [
-   "Comedy",
-   "Fantasy"
-  ],
-  "episodes": [
-   {
-    "number": "9",
-    "date": "2026-11-27T17:13:00Z"
-   },
-   {
-    "number": "8",
-    "date": "2026-11-20T17:09:00Z"
-   },
-   {
-    "number": "7",
-    "date": "2026-11-13T18:37:00Z"
    }
   ]
  },

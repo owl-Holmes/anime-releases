@@ -3,7 +3,7 @@
 [![MyAnimes - Open the site](.github/banner.svg)](https://owl-holmes.github.io/anime-releases/)
 
 A static site that lists the latest anime episodes released with French subtitles (VOSTFR).
-It hosts no video and links to no streaming site. GitHub Actions updates it every hour.
+It hosts no video and links to no streaming site. GitHub Actions updates it every two hours.
 
 ## How it works
 
@@ -15,6 +15,9 @@ It hosts no video and links to no streaming site. GitHub Actions updates it ever
 3. `deploy` publishes the `site` folder to GitHub Pages.
 
 If any step fails, the next ones do not run and the previous version stays online.
+
+A second workflow, `refresh.yml`, starts this one every two hours. To stop it, disable it in the
+**Actions** tab.
 
 ## Layout
 

@@ -1,0 +1,36 @@
+# GitHub often delays or skips scheduled runs, so the rhythm does not rely on them: each run waits
+# two hours, starts the update, then starts itself again. Only one loop can run at a time. A push or
+# a scheduled run only waits behind it, and takes over if the loop has stopped.
+name: Refresh every 2 hours
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "47 */6 * * *"
+  workflow_dispatch:
+
+# No rights by default: the job can only start workflows.
+permissions: {}
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 135
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }} # Created by GitHub for each run. Nothing to set up.
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Wait 2 hours
+        run: sleep 2h
+      - name: Update the site
+        run: gh workflow run update.yml --ref main
+      - name: Start the next wait
+        if: success() || failure() # But not after a manual cancel.
+        run: gh workflow run refresh.yml --ref main

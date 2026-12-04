@@ -3,9 +3,7 @@ name: Update site
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "17 * * * *"
-  workflow_dispatch:
+  workflow_dispatch: # By hand, and every 2 hours by refresh.yml.
 
 # No rights by default: each job gets only what it needs.
 permissions: {}

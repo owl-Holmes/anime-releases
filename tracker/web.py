@@ -14,6 +14,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     """Refuses redirects, so a moved or hijacked domain cannot send us elsewhere."""
 
     def redirect_request(self, *args):
+        """Stop the build instead of following the redirect."""
         raise Blocked("the site redirects to another address")
 
 

@@ -5,11 +5,13 @@ const AIRING_DAYS = 30; // Without a release for this long, an anime is no longe
 const NEW_DAYS = 3; // The NEW badge stays for 72 hours after a release.
 export const PAGE_SIZE = 16;
 
+/** Tells whether the latest episode came out in the last given days. */
 function releasedWithin(anime, days, now) {
   const latest = Math.max(...anime.episodes.map((episode) => Date.parse(episode.date)));
   return now - latest < days * DAY;
 }
 
+/** Both tell about the latest release. The time can be set by the tests. */
 export const isAiring = (anime, now = Date.now()) => releasedWithin(anime, AIRING_DAYS, now);
 export const isNew = (anime, now = Date.now()) => releasedWithin(anime, NEW_DAYS, now);
 

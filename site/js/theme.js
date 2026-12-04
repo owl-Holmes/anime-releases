@@ -16,6 +16,7 @@
     }
   };
 
+  /** Sets the theme read by css/theme.css. */
   const apply = (theme) => {
     root.dataset.theme = theme;
   };
@@ -33,6 +34,7 @@
     );
   };
 
+  /** Switches to the other theme and remembers it. */
   const toggle = ({ currentTarget: button }) => {
     const theme = root.dataset.theme === "dark" ? "light" : "dark";
     storage((saved) => saved.setItem(KEY, theme));

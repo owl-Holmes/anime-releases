@@ -40,6 +40,7 @@ class PageParser(HTMLParser):
         self._open_divs = []  # (section, is this a card's info block?)
 
     def handle_starttag(self, tag, attrs):
+        """Note each section and start a card for each anime."""
         attrs = {name: value or "" for name, value in attrs}
         classes = attrs.get("class", "").split()
         if tag == "h1":
@@ -62,12 +63,14 @@ class PageParser(HTMLParser):
             self._open_divs.append((section, "as-carte-info" in classes))
 
     def handle_endtag(self, tag):
+        """Leave the current heading or block."""
         if tag == "h1":
             self._in_heading = False
         elif tag == "div" and self._open_divs:
             self._open_divs.pop()
 
     def handle_data(self, data):
+        """Keep the text of the heading and of the cards' info blocks."""
         if self._in_heading:
             self.heading += data
         if self._open_divs and self._open_divs[-1][1] and self.cards:

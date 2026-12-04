@@ -5,13 +5,15 @@ import { isNew } from "./library.js";
 const SHOWN_EPISODES = 2;
 const DATE_FORMAT = { month: "long", day: "numeric", year: "numeric" };
 
+/** Creates an element. Strings among the children are added as text. */
 export function element(tag, className = "", ...children) {
   const node = document.createElement(tag);
   if (className) node.className = className;
-  node.append(...children); // Strings are added as text.
+  node.append(...children);
   return node;
 }
 
+/** The cover image, with the NEW badge after a recent release. */
 function cover(anime) {
   const node = element("div", "cover");
   if (anime.cover) {
@@ -25,6 +27,7 @@ function cover(anime) {
   return node;
 }
 
+/** The title, followed by the season from the second one on. */
 function heading(anime) {
   const isFirstSeason = /^(saison 1)?$/i.test(anime.season);
   const text = isFirstSeason ? anime.title : `${anime.title} - ${anime.season}`;
@@ -33,6 +36,7 @@ function heading(anime) {
   return node;
 }
 
+/** Five stars, filled up to the rating. */
 function rating(anime) {
   const filled = element("span", "", "★★★★★");
   filled.style.width = `${Math.round((anime.rating || 0) * 2) * 10}%`; // Half-star steps.
@@ -41,11 +45,13 @@ function rating(anime) {
   return element("div", "rating", stars, anime.rating ? anime.rating.toFixed(1) : "-");
 }
 
+/** One episode number and its release date. */
 function episode({ number, date }) {
   const day = new Date(date).toLocaleDateString("en-US", DATE_FORMAT);
   return element("div", "episode", element("b", "", number.padStart(2, "0")), day);
 }
 
+/** An anime with its cover, rating and latest episodes. */
 export function animeCard(anime) {
   const episodes = anime.episodes.slice(0, SHOWN_EPISODES).map(episode);
   const info = element("div", "info", heading(anime), rating(anime), ...episodes);

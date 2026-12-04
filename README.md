@@ -27,6 +27,7 @@ If any step fails, the next ones do not run and the previous version stays onlin
 | `site/js/components.js` | Builds the page elements |
 | `site/js/main.js` | Loads the data and handles clicks and searches |
 | `site/js/theme.js` | Switches between the light and dark themes |
+| `site/css/` | Styles: theme, base layout, header, cards and other content |
 | `site/genres.json` | Allowed genres and their French labels |
 | `tests/` | Offline tests, including hostile pages |
 

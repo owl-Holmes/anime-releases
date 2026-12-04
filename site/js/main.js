@@ -18,6 +18,7 @@ function markGenre(active) {
   }
 }
 
+/** Draws the view that matches the address and the search fields. */
 function render() {
   const view = selectView(state.animes, state.genres, {
     hash: location.hash,
@@ -41,17 +42,20 @@ function render() {
   $("empty").textContent = state.emptyMessage;
 }
 
+/** Draws the first page, after the visitor changed the view. */
 function showFirstPage() {
   state.page = 1;
   render();
 }
 
+/** Moves by the given number of pages and scrolls back to the title. */
 function turnPage(step) {
   state.page += step;
   render();
   $("title").scrollIntoView({ block: "center" });
 }
 
+/** Shows or hides the extra rows of genres. */
 function toggleGenres() {
   const open = $("more-genres").hidden;
   $("more-genres").hidden = !open;
@@ -69,12 +73,14 @@ function showGenres() {
   });
 }
 
+/** Reads a JSON file of this site. */
 async function loadJson(file) {
   const response = await fetch(file, { cache: "no-cache" });
   if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
   return response.json();
 }
 
+/** Loads the data, then draws the page. A failure shows a message instead. */
 async function start() {
   try {
     [state.genres, state.animes] = await Promise.all([loadJson("genres.json"), loadJson("data.json")]);

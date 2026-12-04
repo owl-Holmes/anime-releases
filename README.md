@@ -23,6 +23,7 @@ If any step fails, the next ones do not run and the previous version stays onlin
 | `tracker/web.py` | Downloads text. The only module that uses the network |
 | `tracker/source.py` | Checks and reads the source page |
 | `tracker/myanimelist.py` | Adds the cover, rating, genres and missing dates |
+| `tracker/tenrai.py` | Reads the MyAnimeList data and checks every value |
 | `tracker/matching.py` | Finds the right season among the search results |
 | `tracker/schema.py` | Rules that published data must follow |
 | `tracker/store.py` | Reads, updates and writes the data file |
@@ -55,6 +56,8 @@ python -m http.server --directory site  # Preview at http://localhost:8000
 
 - Web content is only read as text, over HTTPS, from two fixed sites. Redirects are refused.
 - The build stops if the source's name, page format or known animes disappear.
+- The MyAnimeList API is not trusted: one unexpected value stops the build, and none of its text
+  is published.
 - Data must match a strict allowlist, checked once after fetching and again before publishing.
 - The job that reads external sites cannot write to the repository or the live site.
 - The page only runs its own scripts, and data is never interpreted as HTML.

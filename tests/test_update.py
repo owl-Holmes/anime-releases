@@ -26,8 +26,8 @@ class UpdateTest(unittest.TestCase):
         log = io.StringIO()
         with mock.patch.object(command, "DATA", self.data), \
                 mock.patch("tracker.source.fetch_text", return_value=html), \
-                mock.patch("tracker.myanimelist.fetch_text", return_value=reply), \
-                mock.patch("tracker.myanimelist.time.sleep"), \
+                mock.patch("tracker.tenrai.fetch_text", return_value=reply), \
+                mock.patch("tracker.tenrai.time.sleep"), \
                 redirect_stdout(log):
             command.main(["update"])
         return log.getvalue()

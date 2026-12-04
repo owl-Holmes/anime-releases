@@ -7,14 +7,14 @@ from tracker.matching import best_match
 
 def result(title, airing=False):
     """Return the part of a search result that matters here."""
-    return {"titles": [{"title": title}], "airing": airing}
+    return {"titles": [title], "airing": airing}
 
 
 class MatchingTest(unittest.TestCase):
     def check(self, title, label, results, expected):
         """Compare the title of the best match with the expected one."""
         match = best_match([result(*each) for each in results], title, label)
-        self.assertEqual(match and match["titles"][0]["title"], expected)
+        self.assertEqual(match and match["titles"][0], expected)
 
     def test_picks_the_right_season(self):
         results = [("Blue Box", True), ("Blue Box 2nd Season",), ("Blue Box Season 3",)]

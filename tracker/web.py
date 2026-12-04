@@ -26,7 +26,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 OPENER = urllib.request.build_opener(NoRedirect)
 
 
-def fetch_text(url, content_type):
+def fetch_text(url, content_type, max_bytes=MAX_BYTES):
     """Return the text served by one of the two allowed HTTPS sites."""
     if not ALLOWED.fullmatch(url):
         raise Blocked("address not allowed")
@@ -35,10 +35,10 @@ def fetch_text(url, content_type):
         with OPENER.open(request, timeout=30) as response:
             if response.headers.get_content_type() != content_type:
                 raise Blocked("unexpected content type")
-            body = response.read(MAX_BYTES + 1)
+            body = response.read(max_bytes + 1)
     except http.client.HTTPException:
         raise ConnectionError("invalid HTTP reply") from None
-    if len(body) > MAX_BYTES:
+    if len(body) > max_bytes:
         raise Blocked("the reply is too large")
     try:
         return body.decode("utf-8")

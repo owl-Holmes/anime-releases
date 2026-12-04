@@ -43,8 +43,7 @@ def best_match(results, title, label):
     wanted = split_wanted(title, label)
     best, best_rank = None, ()
     for result in results:
-        airing = result["airing"] is True
-        ranks = [rank(name["title"], airing, *wanted) for name in result["titles"]]
+        ranks = [rank(title, result["airing"], *wanted) for title in result["titles"]]
         result_rank = max(filter(None, ranks), default=())
         if result_rank > best_rank:
             best, best_rank = result, result_rank

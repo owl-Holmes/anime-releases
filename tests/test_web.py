@@ -43,7 +43,7 @@ class WebTest(unittest.TestCase):
             "http://anime-sama.to/",
             "https://anime-sama.to.evil.example/",
             "https://anime-sama.to/other",
-            "https://api.myanimelist.net/v2/anime.evil",
+            "https://api.jikan.moe/v4/anime.evil",
             "file:///etc/passwd",
         ):
             with self.subTest(url), self.assertRaises(Blocked):

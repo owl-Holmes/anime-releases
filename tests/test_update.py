@@ -20,7 +20,7 @@ class UpdateTest(unittest.TestCase):
         self.data = Path(folder.name) / "data.json"
         self.data.write_text("[]")
 
-    def run_update(self, html, client_id=""):
+    def run_update(self, html):
         """Run the command on a made-up page and return what it prints."""
         reply = json.dumps({"data": []})
         log = io.StringIO()
@@ -28,13 +28,12 @@ class UpdateTest(unittest.TestCase):
                 mock.patch("tracker.source.fetch_text", return_value=html), \
                 mock.patch("tracker.myanimelist.fetch_text", return_value=reply), \
                 mock.patch("tracker.myanimelist.time.sleep"), \
-                mock.patch.dict("os.environ", {"MAL_CLIENT_ID": client_id}), \
                 redirect_stdout(log):
             command.main(["update"])
         return log.getvalue()
 
     def test_publishes_new_releases(self):
-        self.run_update(page(card("A", "Saison 2 · Épisode 9")), client_id="id")
+        self.run_update(page(card("A", "Saison 2 · Épisode 9")))
         [anime] = store.load(self.data)
         self.assertEqual((anime["title"], anime["season"]), ("A", "Saison 2"))
 

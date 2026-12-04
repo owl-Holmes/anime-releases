@@ -1,19 +1,20 @@
-"""Adds covers, ratings and genres from the official MyAnimeList API."""
+"""Adds MyAnimeList covers, ratings and genres, through Jikan: a public API without keys."""
 
 import json
 import re
 import time
 import unicodedata
-import urllib.error
 from difflib import SequenceMatcher
 from urllib.parse import urlencode
 
 from . import Blocked
 from .schema import GENRES, is_cover
-from .web import MAL_URL, fetch_text
+from .web import JIKAN_URL, fetch_text
 
 MIN_SIMILARITY = 0.8
 MAX_LOOKUPS = 80  # Per run. The rest waits for the next one.
+MAX_FAILURES = 3  # After that, the service is considered down.
+DELAY = 1.1  # Seconds between requests. Jikan allows 60 per minute.
 
 
 def split_name(name):
@@ -43,9 +44,7 @@ def best_match(results, wanted):
     """Return the search result closest to the wanted name, or None."""
     best, best_score = None, 0
     for result in results:
-        others = result.get("alternative_titles") or {}
-        names = [result["title"], others.get("en"), *(others.get("synonyms") or [])]
-        score = max(similarity(name, wanted) for name in names if name)
+        score = max(similarity(name["title"], wanted) for name in result["titles"])
         if score > best_score:
             best, best_score = result, score
     return best
@@ -53,47 +52,37 @@ def best_match(results, wanted):
 
 def read_details(result):
     """Keep only the allowed details of a search result."""
-    cover = (result.get("main_picture") or {}).get("medium") or ""
-    cover = cover.replace("https://api-cdn.", "https://cdn.", 1)
-    mean = result.get("mean")
-    genres = [genre["name"] for genre in result.get("genres") or []]
+    cover = result["images"]["jpg"]["image_url"]
+    rating = round(float(result["score"] or 0) / 2, 1)  # From 10 to 5 stars.
+    names = {genre["name"] for genre in result["genres"] + result["themes"]}
     return {
         "cover": cover if is_cover(cover) else None,
-        "rating": round(float(mean) / 2, 1) if mean else None,  # From 10 to 5 stars.
-        "genres": [genre for genre in genres if genre in GENRES],
+        "rating": rating if 0 < rating <= 5 else None,
+        "genres": [genre for genre in GENRES if genre in names],
     }
 
 
-def look_up(anime, client_id):
+def look_up(anime):
     """Return the details of an anime's season, or {} if it is not found."""
-    query = urlencode({
-        "q": anime["title"][:64],
-        "limit": 20,
-        "fields": "alternative_titles,mean,genres,main_picture",
-    })
-    reply = fetch_text(f"{MAL_URL}?{query}", "application/json", {"X-MAL-CLIENT-ID": client_id})
+    query = urlencode({"q": anime["title"], "limit": 20, "sfw": "true"})
+    reply = fetch_text(f"{JIKAN_URL}?{query}", "application/json")
     try:
-        results = [item["node"] for item in json.loads(reply)["data"]]
-        match = best_match(results, f"{anime['title']} {anime['season']}")
+        match = best_match(json.loads(reply)["data"], f"{anime['title']} {anime['season']}")
         return read_details(match) if match else {}
     except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
-        raise Blocked("the MyAnimeList format changed") from None
+        raise Blocked("the Jikan format changed") from None
 
 
-def enrich(animes, changed, client_id):
+def enrich(animes, changed):
     """Complete new or incomplete animes. An outage only delays this step."""
-    if not client_id:
-        print("::warning::No MAL_CLIENT_ID secret: covers, ratings and genres are skipped")
-        return
+    failures = 0
     pending = [anime for anime in animes if anime in changed or not anime["cover"]]
     for anime in pending[:MAX_LOOKUPS]:
         try:
-            anime.update(look_up(anime, client_id))
-        except urllib.error.HTTPError as error:
-            if error.code != 400:  # 400 means the title is too short to search.
-                print(f"::warning::MyAnimeList answered with status {error.code}")
-                return
+            anime.update(look_up(anime))
         except OSError:
-            print("::warning::MyAnimeList is unreachable")
-            return
-        time.sleep(1)
+            failures += 1
+            if failures == MAX_FAILURES:
+                print("::warning::Jikan is unavailable: covers will be added later")
+                return
+        time.sleep(DELAY)

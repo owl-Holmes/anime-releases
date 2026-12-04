@@ -4,7 +4,6 @@
     python3 -m tracker validate <file>   check a data file before publishing it
 """
 
-import os
 import sys
 import traceback
 import urllib.error
@@ -22,7 +21,7 @@ def update():
     now = datetime.now(timezone.utc).strftime(DATE_FORMAT)
     animes = store.load(DATA)
     changed = store.add_releases(animes, source.latest_releases(animes), now)
-    myanimelist.enrich(animes, changed, os.environ.get("MAL_CLIENT_ID"))
+    myanimelist.enrich(animes, changed)
     store.save(DATA, animes)
     print(f"{len(changed)} anime(s) updated")
 

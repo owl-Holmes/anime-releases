@@ -24,7 +24,7 @@ class SchemaTest(unittest.TestCase):
             {"cover": "javascript:alert(1)"}, {"cover": "https://evil.example/1.jpg"},
             {"cover": ANIME["cover"] + "\n"},
             {"rating": "4"}, {"rating": float("nan")}, {"rating": 6},
-            {"genres": ["Unknown"]}, {"episodes": []}, {"extra": 1},
+            {"genres": ["Unknown"]}, {"genres": ["Action", "Action"]}, {"episodes": []}, {"extra": 1},
             {"episodes": [{"number": "1<", "date": "2026-12-04T18:17:00Z"}]},
             {"episodes": [{"number": "1", "date": "yesterday"}]},
             {"episodes": [{"number": "1", "date": "2026-12-04"}]},

@@ -66,7 +66,8 @@ ANIME_RULES = {
     "cover": lambda v: v is None or is_cover(v),
     "rating": lambda v: v is None or (type(v) in (int, float) and 0 <= v <= 5),
     "genres": lambda v: isinstance(v, list)
-    and all(isinstance(genre, str) and genre in GENRES for genre in v),
+    and all(isinstance(genre, str) and genre in GENRES for genre in v)
+    and len(set(v)) == len(v),
     "episodes": lambda v: isinstance(v, list)
     and 0 < len(v) <= MAX_EPISODES
     and all(map(is_episode, v)),

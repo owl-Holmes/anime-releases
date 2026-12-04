@@ -6,7 +6,7 @@ import urllib.request
 from . import Blocked
 
 SOURCE_URL = "https://anime-sama.to/"
-MAL_URL = "https://api.myanimelist.net/v2/anime"
+JIKAN_URL = "https://api.jikan.moe/v4/anime"
 MAX_BYTES = 5_000_000
 
 
@@ -20,13 +20,11 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 OPENER = urllib.request.build_opener(NoRedirect)
 
 
-def fetch_text(url, content_type, headers=None):
+def fetch_text(url, content_type):
     """Return the text served by one of the two allowed HTTPS addresses."""
-    if url != SOURCE_URL and not url.startswith(f"{MAL_URL}?"):
+    if url != SOURCE_URL and not url.startswith(f"{JIKAN_URL}?"):
         raise Blocked("address not allowed")
-    request = urllib.request.Request(
-        url, headers={"User-Agent": "anime-release-tracker/1.0", **(headers or {})}
-    )
+    request = urllib.request.Request(url, headers={"User-Agent": "anime-release-tracker/1.0"})
     try:
         with OPENER.open(request, timeout=30) as response:
             if response.headers.get_content_type() != content_type:

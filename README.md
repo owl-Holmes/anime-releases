@@ -8,7 +8,7 @@ It hosts no video and links to no streaming site. GitHub Actions updates it ever
 ## How it works
 
 1. `fetch` runs the tests, checks the source page and reads the new releases.
-   Covers, ratings and genres come from the official MyAnimeList API.
+   Covers, ratings and genres come from MyAnimeList, through the public [Jikan](https://jikan.moe) API.
 2. `save` validates the data again and commits it to `site/data.json`.
 3. `deploy` publishes the `site` folder to GitHub Pages.
 
@@ -34,11 +34,10 @@ There are no dependencies to install: only Python 3.12+ and Node 22+ (for the te
 
 ## Setup
 
-1. Create a client ID at <https://myanimelist.net/apiconfig>. In **Settings > Secrets and
-   variables > Actions**, save it as `MAL_CLIENT_ID`.
-   Without it, the site has no covers, ratings or genres.
-2. In **Settings > Pages**, set the source to **GitHub Actions**.
-3. Push to `main`.
+1. In **Settings > Pages**, set the source to **GitHub Actions**.
+2. Push to `main`.
+
+No secret or API key is needed.
 
 ## Development
 

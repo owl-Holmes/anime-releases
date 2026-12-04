@@ -1,0 +1,87 @@
+name: Update site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+# No rights by default: each job gets only what it needs.
+permissions: {}
+
+concurrency:
+  group: site
+
+# Actions are pinned to exact commits, so a hijacked tag cannot change what runs.
+jobs:
+  # Reads the external sites. Cannot change the repository or the live site.
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Run the tests
+        run: |
+          python3 -m unittest
+          node --test
+      - name: Check the source and fetch releases
+        run: python3 -m tracker update
+        env:
+          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: data
+          path: site/data.json
+          retention-days: 1
+
+  # Checks the data again, then saves it. Never contacts the external sites.
+  save:
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: data
+          path: ${{ runner.temp }}/data
+      - name: Validate the data
+        run: |
+          python3 -m tracker validate "$RUNNER_TEMP/data/data.json"
+          cp "$RUNNER_TEMP/data/data.json" site/data.json
+      - name: Commit new releases
+        run: |
+          git diff --quiet -- site/data.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update releases" -- site/data.json
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  # Puts the site online. If an earlier job failed, the previous version stays up.
+  deploy:
+    needs: save
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deploy

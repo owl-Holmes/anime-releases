@@ -2,65 +2,103 @@
  {
   "title": "Tokyo Revengers",
   "season": "S4",
-  "cover": null,
-  "rating": null,
-  "genres": [],
+  "cover": "https://cdn.myanimelist.net/images/anime/1321/159720.jpg",
+  "rating": 3.9,
+  "genres": [
+   "Action",
+   "Drama"
+  ],
   "episodes": [
    {
     "number": "10",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "9",
+    "date": "2026-11-27T19:35:02Z",
+    "estimated": true
    }
   ]
  },
  {
   "title": "Please Excuse My Younger Brothers",
   "season": "S1",
-  "cover": null,
-  "rating": null,
-  "genres": [],
+  "cover": "https://cdn.myanimelist.net/images/anime/1474/160261.jpg",
+  "rating": 3.5,
+  "genres": [
+   "Comedy",
+   "Romance"
+  ],
   "episodes": [
    {
     "number": "22",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "21",
+    "date": "2026-11-28T12:00:00Z"
    }
   ]
  },
  {
   "title": "Firefly Wedding",
   "season": "S1",
-  "cover": null,
-  "rating": null,
-  "genres": [],
+  "cover": "https://cdn.myanimelist.net/images/anime/1172/159893.jpg",
+  "rating": 3.9,
+  "genres": [
+   "Romance",
+   "Historical"
+  ],
   "episodes": [
    {
     "number": "9",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "8",
+    "date": "2026-11-27T12:00:00Z"
    }
   ]
  },
  {
   "title": "A Certain Dark Item",
   "season": "S1",
-  "cover": null,
-  "rating": null,
-  "genres": [],
+  "cover": "https://cdn.myanimelist.net/images/anime/1531/159988.jpg",
+  "rating": 3.7,
+  "genres": [
+   "Action",
+   "Fantasy",
+   "Sci-Fi"
+  ],
   "episodes": [
    {
     "number": "9",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "8",
+    "date": "2026-11-27T12:00:00Z"
    }
   ]
  },
  {
   "title": "Les Carnets de l'Apothicaire",
   "season": "S3",
-  "cover": null,
-  "rating": null,
-  "genres": [],
+  "cover": "https://cdn.myanimelist.net/images/anime/1028/160277.jpg",
+  "rating": 4.3,
+  "genres": [
+   "Drama",
+   "Historical",
+   "Mystery"
+  ],
   "episodes": [
    {
     "number": "10",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "9",
+    "date": "2026-11-27T12:00:00Z"
    }
   ]
  },
@@ -74,110 +112,180 @@
    {
     "number": "6",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "5",
+    "date": "2026-11-27T19:35:02Z",
+    "estimated": true
    }
   ]
  },
  {
   "title": "Demons' Crest",
   "season": "S1",
-  "cover": null,
-  "rating": null,
-  "genres": [],
+  "cover": "https://cdn.myanimelist.net/images/anime/1551/158889.jpg",
+  "rating": 3.2,
+  "genres": [
+   "Action",
+   "Adventure",
+   "Fantasy"
+  ],
   "episodes": [
    {
     "number": "6",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "5",
+    "date": "2026-11-27T12:00:00Z"
    }
   ]
  },
  {
   "title": "JoJo's Bizarre Adventure",
   "season": "Steel Ball Run",
-  "cover": null,
-  "rating": null,
-  "genres": [],
+  "cover": "https://cdn.myanimelist.net/images/anime/1065/158884.jpg",
+  "rating": 4.5,
+  "genres": [
+   "Action",
+   "Adventure",
+   "Historical",
+   "Mystery",
+   "Supernatural"
+  ],
   "episodes": [
    {
     "number": "12",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "11",
+    "date": "2026-11-27T12:00:00Z"
    }
   ]
  },
  {
   "title": "The Iceblade Sorcerer Shall Rule the World",
   "season": "S2",
-  "cover": null,
-  "rating": null,
-  "genres": [],
+  "cover": "https://cdn.myanimelist.net/images/anime/1190/159644.jpg",
+  "rating": 3.2,
+  "genres": [
+   "Action",
+   "Fantasy",
+   "School"
+  ],
   "episodes": [
    {
     "number": "9",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "8",
+    "date": "2026-11-27T12:00:00Z"
    }
   ]
  },
  {
   "title": "The Exiled Heavy Knight Knows How to Game the System",
   "season": "S1",
-  "cover": null,
-  "rating": null,
-  "genres": [],
+  "cover": "https://cdn.myanimelist.net/images/anime/1322/158711.jpg",
+  "rating": 3.4,
+  "genres": [
+   "Action",
+   "Adventure",
+   "Fantasy",
+   "Isekai"
+  ],
   "episodes": [
    {
     "number": "23",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "22",
+    "date": "2026-11-27T12:00:00Z"
    }
   ]
  },
  {
   "title": "The Ramparts of Ice",
   "season": "S2",
-  "cover": null,
-  "rating": null,
-  "genres": [],
+  "cover": "https://cdn.myanimelist.net/images/anime/1963/159754.jpg",
+  "rating": 4.2,
+  "genres": [
+   "Drama",
+   "Romance",
+   "School"
+  ],
   "episodes": [
    {
     "number": "10",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "9",
+    "date": "2026-11-26T12:00:00Z"
    }
   ]
  },
  {
   "title": "FX Senshi Kurumi-chan",
   "season": "S1",
-  "cover": null,
-  "rating": null,
-  "genres": [],
+  "cover": "https://cdn.myanimelist.net/images/anime/1928/160253.jpg",
+  "rating": 3.5,
+  "genres": [
+   "Psychological"
+  ],
   "episodes": [
    {
     "number": "10",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "9",
+    "date": "2026-11-26T12:00:00Z"
    }
   ]
  },
  {
   "title": "A Returner's Magic Should Be Special",
   "season": "S2",
-  "cover": null,
-  "rating": null,
-  "genres": [],
+  "cover": "https://cdn.myanimelist.net/images/anime/1740/160052.jpg",
+  "rating": 3.5,
+  "genres": [
+   "Action",
+   "Fantasy",
+   "School"
+  ],
   "episodes": [
    {
     "number": "9",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "8",
+    "date": "2026-11-27T19:35:02Z",
+    "estimated": true
    }
   ]
  },
  {
   "title": "Jyuou Mujin Dandivine",
   "season": "S1",
-  "cover": null,
-  "rating": null,
-  "genres": [],
+  "cover": "https://cdn.myanimelist.net/images/anime/1496/160013.jpg",
+  "rating": 2.6,
+  "genres": [
+   "Mecha"
+  ],
   "episodes": [
    {
     "number": "9",
     "date": "2026-12-04T19:35:02Z"
+   },
+   {
+    "number": "8",
+    "date": "2026-11-27T19:35:02Z",
+    "estimated": true
    }
   ]
  }

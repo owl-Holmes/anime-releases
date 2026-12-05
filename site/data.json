@@ -1,5 +1,105 @@
 [
  {
+  "title": "A Wild Last Boss Appeared",
+  "season": "S2",
+  "cover": "https://cdn.myanimelist.net/images/anime/1689/160128.jpg",
+  "rating": 3.7,
+  "genres": [
+   "Action",
+   "Adventure",
+   "Fantasy",
+   "Isekai"
+  ],
+  "episodes": [
+   {
+    "number": "11",
+    "date": "2026-12-05T14:45:00Z"
+   },
+   {
+    "number": "10",
+    "date": "2026-11-28T14:47:00Z"
+   },
+   {
+    "number": "9",
+    "date": "2026-11-21T14:47:00Z"
+   },
+   {
+    "number": "8",
+    "date": "2026-11-14T18:14:00Z"
+   },
+   {
+    "number": "7",
+    "date": "2026-11-07T14:45:00Z"
+   }
+  ]
+ },
+ {
+  "title": "A Tale of the Secret Saint",
+  "season": "S1",
+  "cover": "https://cdn.myanimelist.net/images/anime/1800/161295.jpg",
+  "rating": 3.5,
+  "genres": [
+   "Action",
+   "Adventure",
+   "Fantasy"
+  ],
+  "episodes": [
+   {
+    "number": "11",
+    "date": "2026-12-05T14:30:00Z"
+   },
+   {
+    "number": "10",
+    "date": "2026-11-28T14:10:00Z"
+   },
+   {
+    "number": "9",
+    "date": "2026-11-21T14:19:00Z"
+   },
+   {
+    "number": "8",
+    "date": "2026-11-14T15:41:00Z"
+   },
+   {
+    "number": "7",
+    "date": "2026-11-07T14:17:00Z"
+   }
+  ]
+ },
+ {
+  "title": "Romelia Senki",
+  "season": "S1",
+  "cover": "https://cdn.myanimelist.net/images/anime/1208/160008.jpg",
+  "rating": 3.7,
+  "genres": [
+   "Action",
+   "Fantasy",
+   "Military"
+  ],
+  "episodes": [
+   {
+    "number": "10",
+    "date": "2026-12-05T14:21:00Z"
+   },
+   {
+    "number": "9",
+    "date": "2026-11-28T14:16:00Z"
+   },
+   {
+    "number": "8",
+    "date": "2026-11-21T14:23:00Z"
+   },
+   {
+    "number": "7",
+    "date": "2026-11-14T15:46:00Z"
+   },
+   {
+    "number": "6",
+    "date": "2026-11-07T14:20:00Z"
+   }
+  ]
+ },
+ {
   "title": "Detective Conan",
   "season": "",
   "cover": "https://cdn.myanimelist.net/images/anime/7/75199.jpg",
@@ -1525,94 +1625,6 @@
    {
     "number": "6",
     "date": "2026-11-07T16:24:00Z"
-   }
-  ]
- },
- {
-  "title": "A Wild Last Boss Appeared",
-  "season": "S2",
-  "cover": "https://cdn.myanimelist.net/images/anime/1689/160128.jpg",
-  "rating": 3.7,
-  "genres": [
-   "Action",
-   "Adventure",
-   "Fantasy",
-   "Isekai"
-  ],
-  "episodes": [
-   {
-    "number": "10",
-    "date": "2026-11-28T14:47:00Z"
-   },
-   {
-    "number": "9",
-    "date": "2026-11-21T14:47:00Z"
-   },
-   {
-    "number": "8",
-    "date": "2026-11-14T18:14:00Z"
-   },
-   {
-    "number": "7",
-    "date": "2026-11-07T14:45:00Z"
-   }
-  ]
- },
- {
-  "title": "Romelia Senki",
-  "season": "S1",
-  "cover": "https://cdn.myanimelist.net/images/anime/1208/160008.jpg",
-  "rating": 3.7,
-  "genres": [
-   "Action",
-   "Fantasy",
-   "Military"
-  ],
-  "episodes": [
-   {
-    "number": "9",
-    "date": "2026-11-28T14:16:00Z"
-   },
-   {
-    "number": "8",
-    "date": "2026-11-21T14:23:00Z"
-   },
-   {
-    "number": "7",
-    "date": "2026-11-14T15:46:00Z"
-   },
-   {
-    "number": "6",
-    "date": "2026-11-07T14:20:00Z"
-   }
-  ]
- },
- {
-  "title": "A Tale of the Secret Saint",
-  "season": "S1",
-  "cover": "https://cdn.myanimelist.net/images/anime/1800/161295.jpg",
-  "rating": 3.5,
-  "genres": [
-   "Action",
-   "Adventure",
-   "Fantasy"
-  ],
-  "episodes": [
-   {
-    "number": "10",
-    "date": "2026-11-28T14:10:00Z"
-   },
-   {
-    "number": "9",
-    "date": "2026-11-21T14:19:00Z"
-   },
-   {
-    "number": "8",
-    "date": "2026-11-14T15:41:00Z"
-   },
-   {
-    "number": "7",
-    "date": "2026-11-07T14:17:00Z"
    }
   ]
  },
